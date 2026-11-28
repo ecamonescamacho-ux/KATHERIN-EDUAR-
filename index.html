@@ -5,144 +5,174 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Katherin & Eduar ❤️</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: #f8f0e9;
-  color: #684c4c;
-  text-align: center;
-}
-
-header {
-  padding: 55px 20px 40px;
-  background: linear-gradient(145deg, #eac8c5, #f5e5d9);
-}
-
-.heart {
-  font-size: 45px;
-}
-
-h1 {
-  font-size: 38px;
-  color: #945d69;
-  margin: 15px 0;
-}
-
-.subtitle {
-  font-style: italic;
-  font-size: 16px;
-}
-
-.counter {
-  background: #fffaf6;
-  margin: -15px 20px 25px;
-  padding: 25px 15px;
-  border-radius: 18px;
-  box-shadow: 0 5px 18px #b99b9b30;
-}
-
-.counter strong {
-  display: block;
-  font-size: 36px;
-  color: #c17c89;
-  margin: 10px;
-}
-
-nav {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding: 15px 20px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #865d65;
-  background: #fffaf6;
-  padding: 17px 8px;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px #b99b9b20;
-}
-
-section {
-  margin: 20px;
-  padding: 25px 15px;
-  background: #fffaf6;
-  border-radius: 18px;
-}
-
-section h2 {
-  color: #b47782;
-}
-
-footer {
-  padding: 30px;
-  color: #a77d80;
-  font-style: italic;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f0e9;color:#684c4c;font-family:Georgia,serif;text-align:center}
+header{padding:35px 15px;background:linear-gradient(145deg,#eac8c5,#f5e5d9)}
+h1{color:#945d69;font-size:34px}
+main{max-width:500px;margin:25px auto;padding:20px}
+.card{background:#fffaf6;padding:24px 18px;margin:18px 0;border-radius:20px;box-shadow:0 5px 18px #b99b9b30}
+input,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;font-size:16px}
+input{border:1px solid #dfc6c3;background:white}
+button{border:0;background:#bd7e8b;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#ead5d2;color:#684c4c}
+.small{font-size:13px;color:#9b777b}
+.hidden{display:none}
+h2{color:#b47782}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="heart">♡</div>
-  <h1>Katherin & Eduar</h1>
-  <p class="subtitle">Nuestra historia que merece ser guardada</p>
-  <p>Dos corazones, una historia y muchos sueños.</p>
+<div style="font-size:42px">♡</div>
+<h1>Katherin & Eduar</h1>
+<p>Nuestra historia que merece ser guardada</p>
+<p>Dos corazones, una historia y muchos sueños ❤️</p>
 </header>
 
-<div class="counter">
-  <p>Nuestra historia comenzó hace...</p>
-  <strong id="days">0</strong>
-  <p>días juntos ❤️</p>
-  <small>19 de junio de 2023</small>
+<main>
+<div id="login" class="card">
+<h2>💌 Nuestro espacio privado</h2>
+<p>Ingresa o crea tu cuenta</p>
+<input id="email" type="email" placeholder="Tu correo electrónico">
+<input id="password" type="password" placeholder="Tu contraseña">
+<button onclick="register()">Crear mi cuenta</button>
+<button class="secondary" onclick="loginUser()">Iniciar sesión</button>
+<p class="small" id="message"></p>
 </div>
 
-<nav>
-  <a href="#recuerdos">📷<br>Recuerdos</a>
-  <a href="#cartas">💌<br>Nuestras cartas</a>
-  <a href="#fechas">🌷<br>Fechas especiales</a>
-  <a href="#suenos">✨<br>Nuestros sueños</a>
-</nav>
+<div id="setup" class="card hidden">
+<h2>❤️ Unamos nuestra historia</h2>
+<p>Si eres la primera persona, crea nuestro espacio.</p>
+<input id="coupleName" placeholder="Ejemplo: Katherin y Eduar">
+<button onclick="createCouple()">Crear nuestro espacio</button>
+<hr>
+<p>Si tu pareja ya creó el espacio, escribe su código:</p>
+<input id="inviteCode" placeholder="Código de invitación">
+<button class="secondary" onclick="joinCouple()">Unirme con el código</button>
+<p class="small" id="setupMessage"></p>
+</div>
 
-<section id="recuerdos">
-  <h2>📷 Nuestros recuerdos</h2>
-  <p>Cada fotografía guarda un pedacito de nuestra historia.</p>
-</section>
-
-<section id="cartas">
-  <h2>💌 Cartas de amor</h2>
-  <p>Palabras que siempre queremos conservar.</p>
-</section>
-
-<section id="fechas">
-  <h2>🌷 Fechas especiales</h2>
-  <p>Momentos que siempre vivirán en nuestro corazón.</p>
-</section>
-
-<section id="suenos">
-  <h2>✨ Nuestros sueños</h2>
-  <p>Todo lo que todavía nos queda por vivir juntos.</p>
-</section>
-
-<footer>
-  Hecho con amor para Katherin & Eduar ❤️
-  <p>19 · 06 · 2023</p>
-</footer>
+<div id="home" class="card hidden">
+<h2>🌷 Nuestra historia</h2>
+<p>¡Ya estamos juntos en nuestro espacio!</p>
+<p>Comparte este código con tu pareja para que pueda unirse:</p>
+<h1 id="code"></h1>
+<button class="secondary" onclick="copyCode()">Copiar código</button>
+<p id="coupleMessage" class="small"></p>
+<hr>
+<h2>📷 Nuestros recuerdos</h2>
+<p>Muy pronto podremos guardar nuestras fotografías.</p>
+<h2>💌 Cartas de amor</h2>
+<p>Palabras que siempre queremos conservar.</p>
+<h2>🌷 Fechas especiales</h2>
+<p>Momentos que vivirán en nuestro corazón.</p>
+<h2>✨ Nuestros sueños</h2>
+<p>Todo lo que nos queda por vivir juntos.</p>
+<button onclick="logout()">Cerrar sesión</button>
+</div>
+</main>
 
 <script>
-const inicio = new Date(2023, 5, 19);
-const hoy = new Date();
-const dias = Math.floor((hoy - inicio) / 86400000);
-document.getElementById("days").textContent = dias;
-</script>
+const SUPABASE_URL = "https://orsgpkutfxeyzmwtqngo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_bB4DFI4DszH_N4x-YHdX0A_ZJOdK4F4";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+let currentCode = "";
+
+function show(id){
+  ["login","setup","home"].forEach(x=>
+    document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function message(id,text){
+  document.getElementById(id).textContent=text;
+}
+
+async function register(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!email||password.length<6){
+    message("message","Escribe tu correo y una contraseña de al menos 6 caracteres.");
+    return;
+  }
+  const {data,error}=await db.auth.signUp({email,password});
+  if(error){message("message",error.message);return;}
+  if(!data.session){
+    message("message","Revisa tu correo para confirmar tu cuenta. Después inicia sesión.");
+  }else{
+    await checkAccount();
+  }
+}
+
+async function loginUser(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){message("message",error.message);return;}
+  await checkAccount();
+}
+
+async function checkAccount(){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user){show("login");return;}
+  const {data:member,error}=await db.from("couple_members")
+    .select("couple_id").eq("user_id",user.id).maybeSingle();
+  if(error){show("setup");message("setupMessage","No se pudo consultar tu espacio: "+error.message);return;}
+  if(!member){show("setup");return;}
+  const {data:couple,error:coupleError}=await db.from("couples")
+    .select("name,invite_code").eq("id",member.couple_id).single();
+  if(coupleError){show("home");message("coupleMessage","No se pudo cargar el espacio: "+coupleError.message);return;}
+  currentCode=couple.invite_code;
+  document.getElementById("code").textContent=currentCode||"";
+  message("coupleMessage",couple.name||"Katherin y Eduar");
+  show("home");
+}
+
+async function createCouple(){
+  const name=document.getElementById("coupleName").value.trim();
+  if(!name){message("setupMessage","Escribe el nombre de nuestro espacio.");return;}
+  const {data,error}=await db.rpc("create_couple",{p_name:name});
+  if(error){message("setupMessage",error.message);return;}
+  await checkAccount();
+}
+
+async function joinCouple(){
+  const code=document.getElementById("inviteCode").value.trim();
+  if(!code){message("setupMessage","Escribe el código de invitación.");return;}
+  const {data,error}=await db.rpc("join_couple",{p_code:code});
+  if(error){message("setupMessage",error.message);return;}
+  await checkAccount();
+}
+
+async function copyCode(){
+  if(!currentCode)return;
+  try{
+    await navigator.clipboard.writeText(currentCode);
+    message("coupleMessage","¡Código copiado! ❤️");
+  }catch(e){
+    message("coupleMessage","Tu código es: "+currentCode);
+  }
+}
+
+async function logout(){
+  await db.auth.signOut();
+  show("login");
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN"&&session){
+    setTimeout(checkAccount,0);
+  }
+});
+
+(async()=>{
+  const {data:{session}}=await db.auth.getSession();
+  if(session)await checkAccount();
+  else show("login");
+})();
+</script>
 </body>
 </html>
+
