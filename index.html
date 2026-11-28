@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katherin & Eduar ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #f8f0e9;
+  color: #684c4c;
+  text-align: center;
+}
+
+header {
+  padding: 55px 20px 40px;
+  background: linear-gradient(145deg, #eac8c5, #f5e5d9);
+}
+
+.heart {
+  font-size: 45px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #945d69;
+  margin: 15px 0;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 16px;
+}
+
+.counter {
+  background: #fffaf6;
+  margin: -15px 20px 25px;
+  padding: 25px 15px;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #b99b9b30;
+}
+
+.counter strong {
+  display: block;
+  font-size: 36px;
+  color: #c17c89;
+  margin: 10px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 15px 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #865d65;
+  background: #fffaf6;
+  padding: 17px 8px;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px #b99b9b20;
+}
+
+section {
+  margin: 20px;
+  padding: 25px 15px;
+  background: #fffaf6;
+  border-radius: 18px;
+}
+
+section h2 {
+  color: #b47782;
+}
+
+footer {
+  padding: 30px;
+  color: #a77d80;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="heart">♡</div>
+  <h1>Katherin & Eduar</h1>
+  <p class="subtitle">Nuestra historia que merece ser guardada</p>
+  <p>Dos corazones, una historia y muchos sueños.</p>
+</header>
+
+<div class="counter">
+  <p>Nuestra historia comenzó hace...</p>
+  <strong id="days">0</strong>
+  <p>días juntos ❤️</p>
+  <small>19 de junio de 2023</small>
+</div>
+
+<nav>
+  <a href="#recuerdos">📷<br>Recuerdos</a>
+  <a href="#cartas">💌<br>Nuestras cartas</a>
+  <a href="#fechas">🌷<br>Fechas especiales</a>
+  <a href="#suenos">✨<br>Nuestros sueños</a>
+</nav>
+
+<section id="recuerdos">
+  <h2>📷 Nuestros recuerdos</h2>
+  <p>Cada fotografía guarda un pedacito de nuestra historia.</p>
+</section>
+
+<section id="cartas">
+  <h2>💌 Cartas de amor</h2>
+  <p>Palabras que siempre queremos conservar.</p>
+</section>
+
+<section id="fechas">
+  <h2>🌷 Fechas especiales</h2>
+  <p>Momentos que siempre vivirán en nuestro corazón.</p>
+</section>
+
+<section id="suenos">
+  <h2>✨ Nuestros sueños</h2>
+  <p>Todo lo que todavía nos queda por vivir juntos.</p>
+</section>
+
+<footer>
+  Hecho con amor para Katherin & Eduar ❤️
+  <p>19 · 06 · 2023</p>
+</footer>
+
+<script>
+const inicio = new Date(2023, 5, 19);
+const hoy = new Date();
+const dias = Math.floor((hoy - inicio) / 86400000);
+document.getElementById("days").textContent = dias;
+</script>
+
+</body>
+</html>
